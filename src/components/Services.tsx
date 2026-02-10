@@ -64,10 +64,10 @@ export default function Services() {
     >
       {/* Service BG SVG at top — fades from transparent into section */}
       <div
-        className="absolute inset-x-0 -top-[100vh] h-full z-10 pointer-events-none"
+        className="absolute inset-x-0 -top-[100vh] h-[calc(100%+100vh)] z-10 pointer-events-none"
         style={{
-          maskImage: "linear-gradient(to bottom, transparent 20%, black 50%)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 20%, black 50%)",
+          maskImage: "linear-gradient(to bottom, transparent 10%, black 40%, black 85%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 10%, black 40%, black 85%, transparent 100%)",
         }}
       >
         <Image

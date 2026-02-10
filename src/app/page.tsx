@@ -17,12 +17,15 @@ export default function Home() {
       <Hero />
 
       {/* Hero BG SVG — spans across hero/works boundary */}
-      <div className="absolute left-0 right-0 top-[110vh] -translate-y-1/2 h-[120vw] z-20 pointer-events-none">
+      <div
+        className="absolute left-0 right-0 top-[120vh] -translate-y-1/2 h-[120vw] lg:h-[150vw] z-20 pointer-events-none"
+        
+      >
         <Image
           src="/img/hero.svg"
           alt=""
           fill
-          className="object-cover md:object-contain w-full"
+          className="object-cover md:object-contain lg:object-cover w-full"
           priority
         />
       </div>

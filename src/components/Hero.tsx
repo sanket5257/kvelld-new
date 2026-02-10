@@ -5,7 +5,11 @@ import gsap from "gsap";
 
 export default function Hero() {
   const blobRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const taglineRef = useRef<HTMLDivElement>(null);
+  const bottomBarRef = useRef<HTMLDivElement>(null);
 
+  // Blob animation (unchanged)
   useEffect(() => {
     if (!blobRef.current) return;
 
@@ -42,6 +46,48 @@ export default function Hero() {
     return () => { tl.kill(); };
   }, []);
 
+  // Hero entrance animations triggered after preloader
+  useEffect(() => {
+    // Set initial hidden state
+    gsap.set(headingRef.current, { y: 80, opacity: 0 });
+    gsap.set(taglineRef.current, { y: 40, opacity: 0 });
+    gsap.set(bottomBarRef.current, { y: 20, opacity: 0 });
+
+    function animateIn() {
+      const tl = gsap.timeline();
+
+      tl.to(headingRef.current, {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "expo.out",
+      })
+        .to(
+          taglineRef.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "expo.out",
+          },
+          "-=0.5"
+        )
+        .to(
+          bottomBarRef.current,
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "expo.out",
+          },
+          "-=0.4"
+        );
+    }
+
+    window.addEventListener("preloader:complete", animateIn);
+    return () => window.removeEventListener("preloader:complete", animateIn);
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-black text-white">
       {/* SVG Grid Lines */}
@@ -70,11 +116,11 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 flex min-h-screen flex-col">
+      <div className="relative z-30 flex min-h-screen flex-col">
         {/* Hero Name */}
-        <div className="mt-[15vw] md:mt-[5vw] px-1 md:px-2">
+        <div ref={headingRef} className="mt-[15vw] md:mt-[5vw] px-1 md:px-2">
           <h1
-            className="font-sans font-extrabold uppercase text-white leading-[0.85] tracking-[-0.03em] whitespace-nowrap w-full"
+            className="font-sans text-center font-extrabold uppercase text-white leading-[0.85] tracking-[-0.03em] whitespace-nowrap w-full"
             style={{ fontSize: "clamp(40px, 11.5vw, 230px)" }}
           >
             KVELL DYNAMICS
@@ -84,7 +130,7 @@ export default function Hero() {
         {/* Spacer + Bottom Content */}
         <div className="flex flex-1 z-40 relative flex-col justify-end px-6 pb-3 md:px-10 md:pb-4">
           {/* Tagline */}
-          <div className="mb-16 pl-4 md:mb-34 md:pl-46">
+          <div ref={taglineRef} className="mb-16 pl-4 md:mb-34 md:pl-46">
             <p
               className="font-sans font-semibold text-white leading-[1.15] tracking-[-0.01em]"
               style={{ fontSize: "clamp(28px, 3.2vw, 52px)" }}
@@ -95,13 +141,13 @@ export default function Hero() {
              <br />
               Elevate SaaS &{" "}
               <span className="font-serif italic font-normal">AI</span>
-             
+
               <span className="font-serif italic font-normal">Innovators</span>
             </p>
           </div>
 
           {/* Bottom Bar */}
-          <div className="flex items-center justify-between border-t border-white/10 pt-4">
+          <div ref={bottomBarRef} className="flex items-center justify-between border-t border-white/10 pt-4">
             <span className="font-sans text-[11px] font-medium tracking-[0.15em] uppercase text-white/70">
               ©2025
             </span>
